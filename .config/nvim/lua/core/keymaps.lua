@@ -54,3 +54,9 @@ set("v", "<", "<gv", opts)
 
 set("c", "<C-Space>", "<CR>")
 set("c", "<C-@>", "<CR>")
+
+-- Toggle comment on current line (Normal mode)
+set("n", "<leader>/", "gcc", { remap = true, desc = "Toggle comment line" })
+
+-- Toggle comment on selection (Visual mode)
+set("x", "<leader>/", "gc", { remap = true, desc = "Toggle comment selection" })

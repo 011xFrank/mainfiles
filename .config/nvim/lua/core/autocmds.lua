@@ -59,3 +59,9 @@ vim.diagnostic.config({
 	-- Sort diagnostics by severity (errors first, then warnings)
 	severity_sort = true,
 })
+
+vim.opt.autoread = true
+
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+	command = "checktime",
+})

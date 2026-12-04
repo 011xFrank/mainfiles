@@ -54,21 +54,21 @@ return {
 		---@return string symbol, string hlGroup
 		local function mapSymbols(status, is_symlink)
 			local statusMap = {
-				-- stylua: ignore start
-				[" M"] = { symbol = "•", hlGroup = "MiniDiffSignChange" }, -- Modified in the working directory
-				["M "] = { symbol = "✹", hlGroup = "MiniDiffSignChange" }, -- modified in index
-				["MM"] = { symbol = "≠", hlGroup = "MiniDiffSignChange" }, -- modified in both working tree and index
-				["A "] = { symbol = "+", hlGroup = "MiniDiffSignAdd" }, -- Added to the staging area, new file
-				["AA"] = { symbol = "≈", hlGroup = "MiniDiffSignAdd" }, -- file is added in both working tree and index
-				["D "] = { symbol = "-", hlGroup = "MiniDiffSignDelete" }, -- Deleted from the staging area
-				["AM"] = { symbol = "⊕", hlGroup = "MiniDiffSignChange" }, -- added in working tree, modified in index
-				["AD"] = { symbol = "-•", hlGroup = "MiniDiffSignChange" }, -- Added in the index and deleted in the working directory
-				["R "] = { symbol = "→", hlGroup = "MiniDiffSignChange" }, -- Renamed in the index
-				["U "] = { symbol = "‖", hlGroup = "MiniDiffSignChange" }, -- Unmerged path
-				["UU"] = { symbol = "⇄", hlGroup = "MiniDiffSignAdd" }, -- file is unmerged
-				["UA"] = { symbol = "⊕", hlGroup = "MiniDiffSignAdd" }, -- file is unmerged and added in working tree
-				["??"] = { symbol = "?", hlGroup = "MiniDiffSignDelete" }, -- Untracked files
-				["!!"] = { symbol = "!", hlGroup = "MiniDiffSignChange" }, -- Ignored files
+                -- stylua: ignore start
+                [" M"] = { symbol = "•", hlGroup = "MiniDiffSignChange" }, -- Modified in the working directory
+                ["M "] = { symbol = "✹", hlGroup = "MiniDiffSignChange" }, -- modified in index
+                ["MM"] = { symbol = "≠", hlGroup = "MiniDiffSignChange" }, -- modified in both working tree and index
+                ["A "] = { symbol = "+", hlGroup = "MiniDiffSignAdd" }, -- Added to the staging area, new file
+                ["AA"] = { symbol = "≈", hlGroup = "MiniDiffSignAdd" }, -- file is added in both working tree and index
+                ["D "] = { symbol = "-", hlGroup = "MiniDiffSignDelete" }, -- Deleted from the staging area
+                ["AM"] = { symbol = "⊕", hlGroup = "MiniDiffSignChange" }, -- added in working tree, modified in index
+                ["AD"] = { symbol = "-•", hlGroup = "MiniDiffSignChange" }, -- Added in the index and deleted in the working directory
+                ["R "] = { symbol = "→", hlGroup = "MiniDiffSignChange" }, -- Renamed in the index
+                ["U "] = { symbol = "‖", hlGroup = "MiniDiffSignChange" }, -- Unmerged path
+                ["UU"] = { symbol = "⇄", hlGroup = "MiniDiffSignAdd" }, -- file is unmerged
+                ["UA"] = { symbol = "⊕", hlGroup = "MiniDiffSignAdd" }, -- file is unmerged and added in working tree
+                ["??"] = { symbol = "?", hlGroup = "MiniDiffSignDelete" }, -- Untracked files
+                ["!!"] = { symbol = "!", hlGroup = "MiniDiffSignChange" }, -- Ignored files
 				-- stylua: ignore end
 			}
 
@@ -239,6 +239,28 @@ return {
 				if gitStatusCache[cwd] then
 					updateMiniWithGit(bufnr, gitStatusCache[cwd].statusMap)
 				end
+			end,
+		})
+
+		vim.api.nvim_create_autocmd("User", {
+			pattern = "MiniFilesWindowUpdate",
+			callback = function(args)
+				-- total width of all open mini.files columns (+2 per window for borders)
+				local total = 0
+				for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+					if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "minifiles" then
+						total = total + vim.api.nvim_win_get_width(win) + 2
+					end
+				end
+
+				local cfg = vim.api.nvim_win_get_config(args.data.win_id)
+				local shift = math.max(math.floor((vim.o.columns - total) / 2), 0)
+				cfg.col = cfg.col + shift
+
+				-- optional: vertically center too
+				cfg.row = math.max(math.floor((vim.o.lines - cfg.height) / 2) - 1, 0)
+
+				vim.api.nvim_win_set_config(args.data.win_id, cfg)
 			end,
 		})
 	end,

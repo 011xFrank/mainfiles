@@ -1,4 +1,5 @@
-vim.lsp.enable({ "ts_ls", "bashls", "lua_ls", "intelephense", "pyright", "clangd", "phpactor" })
+vim.lsp.enable({ "ts_ls", "bashls", "lua_ls", "intelephense", "pyriht", "clangd", "phpactor" })
+vim.lsp.inlay_hint.enable(false)
 
 local keymap = vim.keymap -- for conciseness
 
@@ -78,18 +79,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
-vim.lsp.inlay_hint.enable(false)
+-- Replaces the stray hover()/signature_help() calls (see note 1)
+vim.o.winborder = "single"
 
 vim.diagnostic.config({
 	signs = {
 		text = {
-			[vim.diagnostic.severity.ERROR] = "",
-			[vim.diagnostic.severity.WARN] = "",
-			[vim.diagnostic.severity.HINT] = "󰠠",
+			[vim.diagnostic.severity.ERROR] = "",
+			[vim.diagnostic.severity.WARN] = "",
+			[vim.diagnostic.severity.HINT] = "",
 			[vim.diagnostic.severity.INFO] = "",
 		},
 	},
 })
-
--- Replaces the stray hover()/signature_help() calls (see note 1)
-vim.o.winborder = "single"

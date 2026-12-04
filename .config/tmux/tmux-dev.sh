@@ -2,6 +2,7 @@
 
 name="${1:-main}"
 projects="$HOME/projects/"
+config="$HOME/mainfiles/.config"
 
 create_session(){
       tmux new-session -d -s "$name" -c "$dir" -n editor 'nvim .'
@@ -23,8 +24,28 @@ if ! tmux has-session -t "=$name" 2>/dev/null; then
       dir="$projects/python"
       create_session
       ;;
+    go)
+      dir="$projects/go"
+      create_session
+      ;;
     nvim)
-      dir="$HOME/.config/nvim"
+      dir="$config/nvim"
+      create_session
+      ;;
+    i3)
+      dir="$config/i3"
+      create_session
+      ;;
+    picom)
+      dir="$config/picom"
+      create_session
+      ;;
+    alacritty )
+      dir="$config/alacritty"
+      create_session
+      ;;
+    tmux )
+      dir="$config/tmux"
       create_session
       ;;
     *)

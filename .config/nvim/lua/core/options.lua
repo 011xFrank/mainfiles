@@ -1,4 +1,5 @@
 local opt = vim.opt
+local cmd = vim.cmd
 
 opt.foldcolumn = "1" -- show a fold column ("auto:9" for dynamic width)
 opt.foldenable = false
@@ -34,10 +35,10 @@ opt.timeoutlen = 400
 
 -- Indenting
 opt.expandtab = true
-opt.shiftwidth = 2
+opt.shiftwidth = 4
 opt.smartindent = true
-opt.tabstop = 2
-opt.softtabstop = 2
+opt.tabstop = 4
+opt.softtabstop = 4
 opt.autoindent = true
 
 -- Numbers
@@ -51,11 +52,13 @@ opt.backup = false
 opt.undofile = true
 opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
 
+opt.guicursor = "a:block"
+
 -- Enable Vim's settings
 vim.opt.compatible = false
 
 -- Enable filetype plugins
-vim.cmd("filetype plugin on")
+cmd("filetype plugin on")
 
 -- Enable syntax highlighting
-vim.cmd("syntax on")
+cmd("syntax on")

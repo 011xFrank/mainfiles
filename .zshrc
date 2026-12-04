@@ -5,7 +5,7 @@ fi
 
 # --- Oh My Zsh ---------------------------------------------------------------
 export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME="powerlevel10k/powerlevel10k"
+ZSH_THEME="awesomepanda"
 
 plugins=(
   git
@@ -65,13 +65,16 @@ alias vu='pactl set-sink-volume @DEFAULT_SINK@ +10% && killall -SIGUSR1 i3status
 
 # run builds
 alias run='./run'
+alias c='cargo check'
 alias cr='cargo run'
-alias cb='cargo build'
 
-alias dev='bash $HOME/scripts/tmux-dev.sh'
+alias dev='bash $HOME/mainfiles/.config/tmux/tmux-dev.sh'
+
+
+alias telegram="./Downloads/td-setup-linux-x64-7.2.9/Telegram/Telegram"
 
 # --- Functions ---------------------------------------------------------------
-fs() {
+s() {
   local s
   s=$(tmux list-sessions -F '#{session_name}' 2>/dev/null \
       | fzf --reverse --prompt='session> ') || return

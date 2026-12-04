@@ -6,7 +6,14 @@ return {
 			opts = {
 				ui = {
 					border = {
-						"╔", "═", "╗", "║", "╝", "═", "╚", "║",
+						"╔",
+						"═",
+						"╗",
+						"║",
+						"╝",
+						"═",
+						"╚",
+						"║",
 					},
 					icons = {
 						package_pending = " ",
@@ -24,6 +31,7 @@ return {
 			"lua_ls",
 			"clangd",
 			"pyright",
+			-- "gopls",
 			"phpactor",
 			"intelephense",
 			"rust_analyzer", -- Fixed: underscore instead of hyphen
