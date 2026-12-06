@@ -166,7 +166,7 @@ bar {
 }
 
 # class                 border           background       text             indicator        child_border
-client.focused          $light_text      $dark_background $light_text $light_text $light_text
+client.focused          $light_text      $dark_background $light_text      $light_text      $light_text
 client.focused_inactive $muted_blue_grey $muted_blue_grey $light_text      $muted_blue_grey $muted_blue_grey
 client.unfocused        $dark_background $dark_background $light_text      $dark_background $dark_background
 client.urgent           $deep_red_purple $deep_red_purple $light_text      $deep_red_purple $deep_red_purple
@@ -174,4 +174,3 @@ client.placeholder      $dark_background $dark_background $light_text      $dark
 
 for_window [class="^.*"] border normal 1
 for_window [class="Alacritty"] fullscreen enable
-title_align center

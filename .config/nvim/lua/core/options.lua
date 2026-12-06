@@ -18,8 +18,8 @@ opt.signcolumn = "yes"
 opt.backspace = "indent,eol,start"
 
 opt.hlsearch = false
-opt.wrap = false
-opt.showmode = false
+opt.wrap = true
+opt.showmode = true
 opt.cursorline = false
 opt.ignorecase = true
 opt.smartcase = true
@@ -42,8 +42,8 @@ opt.softtabstop = 4
 opt.autoindent = true
 
 -- Numbers
-opt.number = false
-opt.relativenumber = false
+opt.number = true
+opt.relativenumber = true
 opt.numberwidth = 2
 opt.ruler = false
 
@@ -55,7 +55,7 @@ opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
 opt.guicursor = "a:block"
 
 -- Enable Vim's settings
-vim.opt.compatible = false
+opt.compatible = false
 
 -- Enable filetype plugins
 cmd("filetype plugin on")

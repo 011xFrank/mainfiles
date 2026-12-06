@@ -14,21 +14,21 @@ return {
 			desc = "Find files",
 		},
 		{
-			"<leader>tg",
+			"<leader>g",
 			function()
 				require("mini.pick").builtin.grep_live()
 			end,
 			desc = "Live grep",
 		},
 		{
-			"<leader>tb",
+			"<leader>b",
 			function()
 				require("mini.pick").builtin.buffers()
 			end,
 			desc = "Buffers",
 		},
 		{
-			"<leader>th",
+			"<leader>h",
 			function()
 				require("mini.pick").builtin.help()
 			end,
@@ -36,14 +36,14 @@ return {
 		},
 		-- carried over from the LSP config
 		{
-			"<leader>fd",
+			"<leader>d",
 			function()
 				require("mini.extra").pickers.diagnostic({ scope = "all" })
 			end,
 			desc = "Workspace diagnostics",
 		},
 		{
-			"<leader>fr",
+			"<leader>r",
 			function()
 				require("mini.pick").builtin.resume()
 			end,

@@ -1,22 +1,22 @@
 [font]
-size = 10
+size = 11.5
 glyph_offset = { x = 0, y = 0 }
 offset = { x = 0, y = 0 }
 
 [font.normal]
-family = "JetbrainsMono Nerd Font"
+family = "Firacode Nerd Font"
 style = "Regular"
 
 [font.bold]
-family = "JetbrainsMono Nerd Font"
+family = "Firacode Nerd Font"
 style = "Bold"
 
 [font.italic]
-family = "JetbrainsMono Nerd Font"
+family = "Firacode Nerd Font"
 style = "Italic"
 
 [font.bold_italic]
-family = "JetbrainsMono Nerd Font"
+family = "Firacode Nerd Font"
 style = "Bold Italic"
 
 [window]
@@ -29,7 +29,7 @@ startup_mode = "maximized"
 style = "block"
 
 [colors]
-primary = { background = "#0d0b00", foreground = "#e0def4" }
+primary = { background = "#0a0a00", foreground = "#e0def4" }
 
 [colors.cursor]
 text = "#e0def4"
