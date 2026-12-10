@@ -74,13 +74,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 		opts.desc = "Show documentation for what is under cursor"
 		keymap.set("n", "K", function()
-			vim.lsp.buf.hover({ border = "rounded" })
+			vim.lsp.buf.hover({})
 		end, opts)
 	end,
 })
 
 -- Replaces the stray hover()/signature_help() calls (see note 1)
-vim.o.winborder = "single"
+vim.o.winborder = "double"
 
 vim.diagnostic.config({
 	signs = {

@@ -2,7 +2,7 @@ local opt = vim.opt
 local cmd = vim.cmd
 
 opt.foldcolumn = "1" -- show a fold column ("auto:9" for dynamic width)
-opt.foldenable = false
+opt.foldenable = true
 opt.foldlevel = 99 -- start with everything open
 opt.foldlevelstart = 99
 opt.foldmethod = "indent"
@@ -42,8 +42,8 @@ opt.softtabstop = 4
 opt.autoindent = true
 
 -- Numbers
-opt.number = true
-opt.relativenumber = true
+opt.number = false
+opt.relativenumber = false
 opt.numberwidth = 2
 opt.ruler = false
 

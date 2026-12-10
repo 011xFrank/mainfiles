@@ -61,23 +61,20 @@ alias mkdir='mkdir -vp'
 alias mv='mv -iv'
 alias rm='trash -v'
 
-alias vu='pactl set-sink-volume @DEFAULT_SINK@ +10% && killall -SIGUSR1 i3status'
-
 # run builds
 alias run='./run'
 alias c='cargo check'
 alias cr='cargo run'
 
+#other
 alias dev='bash $HOME/mainfiles/.config/tmux/tmux-dev.sh'
-
-
-alias telegram="./Downloads/td-setup-linux-x64-7.2.9/Telegram/Telegram"
+alias vu='pactl set-sink-volume @DEFAULT_SINK@ +10% && killall -SIGUSR1 i3status'
 
 # --- Functions ---------------------------------------------------------------
 s() {
   local s
   s=$(tmux list-sessions -F '#{session_name}' 2>/dev/null \
-      | fzf --reverse --prompt='session> ') || return
+      | fzf --reverse --prompt='session : ') || return
   if [ -n "$TMUX" ]; then
     tmux switch-client -t "$s"
   else
