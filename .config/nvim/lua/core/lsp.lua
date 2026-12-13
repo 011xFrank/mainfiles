@@ -1,4 +1,3 @@
-vim.lsp.enable({ "ts_ls", "bashls", "lua_ls", "intelephense", "pyriht", "clangd", "phpactor" })
 vim.lsp.inlay_hint.enable(false)
 
 local keymap = vim.keymap -- for conciseness
@@ -9,14 +8,6 @@ local function lsp_pick(scope)
         require("mini.extra").pickers.lsp({ scope = scope })
     end
 end
-
-local capabilities
-vim.lsp.protocol.make_client_capabilities()
-capabilities = require("blink.cmp").get_lsp_capabilities(capabilities)
-
-vim.lsp.config("*", {
-    capabilities = capabilities,
-})
 
 vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("UserLspConfig", {}),
@@ -65,12 +56,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
         opts.desc = "Go to previous diagnostic"
         keymap.set("n", "[d", function()
-            vim.diagnostic.jump({ count = -1, float = true })
+            vim.diagnostic.jump({ count = -1, })
         end, opts)
 
         opts.desc = "Go to next diagnostic"
         keymap.set("n", "]d", function()
-            vim.diagnostic.jump({ count = 1, float = true })
+            vim.diagnostic.jump({ count = 1, })
         end, opts)
 
         opts.desc = "Show documentation for what is under cursor"
@@ -89,11 +80,19 @@ vim.diagnostic.config({
             [vim.diagnostic.severity.ERROR] = "× ",
             [vim.diagnostic.severity.WARN]  = "· ",
             [vim.diagnostic.severity.HINT]  = "H ",
-            [vim.diagnostic.severity.INFO]  = "i ",
+            [vim.diagnostic.severity.INFO]  = "I ",
         },
+    },
+    jump = {
+        on_jump = function(diagnostic, bufnr)
+            if not diagnostic then return end
+            vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+        end,
     },
     virtual_text = true,
     underline = false,
     update_in_insert = false,
     severity_sort = true,
 })
+
+vim.lsp.enable({ "ts_ls", "bashls", "lua_ls", "pyright", "clangd", "phpactor" })
