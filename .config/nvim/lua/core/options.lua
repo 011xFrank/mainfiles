@@ -6,9 +6,9 @@ g.netrw_banner = 0
 opt.autoread = true
 opt.guicursor = "a:block,i:ver25"
 
-opt.foldcolumn = "1" -- show a fold column ("auto:9" for dynamic width)
+opt.foldcolumn = "1"
 opt.foldenable = false
-opt.foldlevel = 99   -- start with everything open
+opt.foldlevel = 99
 opt.foldlevelstart = 99
 opt.foldmethod = "indent"
 
