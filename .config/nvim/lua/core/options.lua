@@ -1,15 +1,21 @@
 local opt = vim.opt
 local cmd = vim.cmd
+local g = vim.g
+
+g.netrw_banner = 0
+opt.autoread = true
+opt.guicursor = "a:block,i:ver25"
 
 opt.foldcolumn = "1" -- show a fold column ("auto:9" for dynamic width)
-opt.foldenable = true
-opt.foldlevel = 99 -- start with everything open
+opt.foldenable = false
+opt.foldlevel = 99   -- start with everything open
 opt.foldlevelstart = 99
 opt.foldmethod = "indent"
 
 opt.fileencoding = "utf-8"
 opt.list = true
-opt.listchars = { trail = "-", tab = "  ", space = " " }
+opt.listchars = { trail = "·", tab = "  ", space = " " }
+
 opt.background = "dark"
 opt.clipboard:append("unnamedplus")
 opt.fillchars = { eob = " " }
@@ -33,7 +39,7 @@ opt.sidescrolloff = 5
 opt.laststatus = 3
 opt.timeoutlen = 400
 
--- Indenting
+-- indenting
 opt.expandtab = true
 opt.shiftwidth = 4
 opt.smartindent = true
@@ -41,9 +47,9 @@ opt.tabstop = 4
 opt.softtabstop = 4
 opt.autoindent = true
 
--- Numbers
-opt.number = false
-opt.relativenumber = false
+-- numbers
+opt.number = true
+opt.relativenumber = true
 opt.numberwidth = 2
 opt.ruler = false
 
@@ -52,13 +58,11 @@ opt.backup = false
 opt.undofile = true
 opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
 
-opt.guicursor = "a:block"
-
--- Enable Vim's settings
+-- enable vim's settings
 opt.compatible = false
 
--- Enable filetype plugins
+-- enable filetype plugins
 cmd("filetype plugin on")
 
--- Enable syntax highlighting
+-- enable syntax highlighting
 cmd("syntax on")

@@ -20,8 +20,8 @@ family = "Firacode Nerd Font"
 style = "Bold Italic"
 
 [window]
-padding = { x = 10, y = 10 }
-opacity = 0.95
+padding = { x = 0, y = 0 }
+opacity = 0.85
 decorations = "none"
 startup_mode = "maximized"
 
