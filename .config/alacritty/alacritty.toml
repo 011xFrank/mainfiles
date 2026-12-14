@@ -5,7 +5,7 @@ offset = { x = 0, y = 0 }
 
 [font.normal]
 family = "Firacode Nerd Font"
-style = "Regular"
+style = "Light"
 
 [font.bold]
 family = "Firacode Nerd Font"
