@@ -1,6 +1,7 @@
 local api = vim.api
 local fn = vim.fn
 local cmd = vim.cmd
+local keymap = vim.keymap.set
 
 -- When you open a file, you will be at the last position
 api.nvim_create_autocmd("BufReadPost", {
@@ -34,12 +35,11 @@ api.nvim_create_autocmd("VimEnter", {
     end,
 })
 
---- Lua
 vim.o.autowriteall = true
 api.nvim_create_autocmd({ "InsertLeavePre", "TextChanged", "TextChangedP" }, {
     pattern = "*",
     callback = function()
-        vim.cmd("silent! write")
+        cmd("silent! write")
     end,
 })
 
@@ -80,7 +80,7 @@ local function toggle_terminal()
         api.nvim_buf_delete(term_buf, { force = true })
     end
 
-    vim.cmd("botright 15split")
+    cmd("botright 15split")
     term_win = api.nvim_get_current_win()
     vim.wo[term_win].winfixheight = true -- keep height when equalizing splits
 
@@ -93,8 +93,8 @@ local function toggle_terminal()
     end
 end
 
-vim.keymap.set({ "n", "t" }, "<A-t>", toggle_terminal, { desc = "Toggle terminal" })
-vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" }) -- Statusline
+keymap({ "n", "t" }, "<A-t>", toggle_terminal, { desc = "Toggle terminal" })
+keymap("t", "<Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" }) -- Statusline
 
 -- STATUSLINE
 _G.get_lsp_status = function()
@@ -116,9 +116,9 @@ end
 vim.opt.statusline = "%F %m %r %= %{v:lua.get_lsp_status()}   %y   %l:%c   %p%%"
 
 -- OPEN NETRW IN THE CURRENT FILE'S DIRECTORY WITH <LEADER>N
-vim.keymap.set("n", "<leader>n", function()
+keymap("n", "<leader>n", function()
     if vim.bo.filetype == "netrw" then
-        vim.cmd("Rexplore")
+        cmd("Rexplore")
     else
         local dir = fn.expand("%:p:h")
         if dir == "" or fn.isdirectory(dir) == 0 then
@@ -133,9 +133,9 @@ api.nvim_create_autocmd("FileType", {
     desc = "Map mini.files style keybindings in Netrw",
     callback = function()
         local opts = { buffer = true, remap = true, silent = true }
-        vim.keymap.set("n", "h", "-", opts)
-        vim.keymap.set("n", "l", "<CR>", opts)
-        vim.keymap.set("n", "=", "<C-l>", opts)
-        vim.keymap.set("n", "q", "<cmd>Rexplore<CR>", { buffer = true, silent = true })
+        keymap("n", "h", "-", opts)
+        keymap("n", "l", "<CR>", opts)
+        keymap("n", "=", "<C-l>", opts)
+        keymap("n", "q", "<cmd>Rexplore<CR>", { buffer = true, silent = true })
     end,
 })

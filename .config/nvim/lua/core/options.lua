@@ -48,8 +48,8 @@ opt.softtabstop = 4
 opt.autoindent = true
 
 -- numbers
-opt.number = true
-opt.relativenumber = true
+opt.number = false
+opt.relativenumber = false
 opt.numberwidth = 2
 opt.ruler = false
 

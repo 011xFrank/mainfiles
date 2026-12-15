@@ -43,8 +43,8 @@ bindsym $mod+space exec --no-startup-id dmenu_run -fn "JetbrainsMono NF-9:Bold" 
 # Apps
 bindsym $mod+b exec brave
 bindsym $Mod+f exec nautilus
-# bindsym $Mod+t exec alacritty -e tmux new-session -A -s main
-bindsym $Mod+t exec kitty -- tmux new-session -A -s main
+bindsym $Mod+t exec alacritty -e tmux new-session -A -s main
+# bindsym $Mod+t exec kitty -- tmux new-session -A -s main
 bindsym $Mod+o exec okular
 
 ## Screenshots
