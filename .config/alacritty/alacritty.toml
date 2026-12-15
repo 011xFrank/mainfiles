@@ -1,5 +1,5 @@
 [font]
-size = 11.5
+size = 13.5
 glyph_offset = { x = 0, y = 0 }
 offset = { x = 0, y = 0 }
 
@@ -20,7 +20,7 @@ family = "Firacode Nerd Font"
 style = "Bold Italic"
 
 [window]
-padding = { x = 0, y = 0 }
+padding = { x = 10, y = 10 }
 opacity = 0.85
 decorations = "none"
 startup_mode = "maximized"
@@ -29,7 +29,7 @@ startup_mode = "maximized"
 style = "block"
 
 [colors]
-primary = { background = "#0a0a00", foreground = "#e0def4" }
+primary = { background = "#0d0d0b", foreground = "#e0def4" }
 
 [colors.cursor]
 text = "#e0def4"

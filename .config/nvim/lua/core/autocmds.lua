@@ -2,6 +2,7 @@ local api = vim.api
 local fn = vim.fn
 local cmd = vim.cmd
 local keymap = vim.keymap.set
+local opt = vim.opt
 
 -- When you open a file, you will be at the last position
 api.nvim_create_autocmd("BufReadPost", {
@@ -113,7 +114,7 @@ _G.get_lsp_status = function()
     return "LSP: " .. table.concat(names, ", ")
 end
 
-vim.opt.statusline = "%F %m %r %= %{v:lua.get_lsp_status()}   %y   %l:%c   %p%%"
+opt.statusline = "%F %m %r %= %{v:lua.get_lsp_status()}   %y   %l:%c   %p%%"
 
 -- OPEN NETRW IN THE CURRENT FILE'S DIRECTORY WITH <LEADER>N
 keymap("n", "<leader>n", function()
