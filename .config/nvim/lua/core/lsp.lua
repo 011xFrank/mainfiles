@@ -14,60 +14,32 @@ vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(ev)
         local opts = { buffer = ev.buf, silent = true }
 
-        opts.desc = "Show LSP references"
-        keymap.set("n", "gr", lsp_pick("references"), opts)
+        local function map(mode, lhs, rhs, desc)
+            vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", opts, { desc = desc }))
+        end
 
-        opts.desc = "Go to declaration"
-        keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
+        local function trouble(mode, extra)
+            return function()
+                require("trouble").toggle(vim.tbl_extend("force", { mode = mode, focus = true }, extra or {}))
+            end
+        end
+        map("n", "<leader>fS", lsp_pick("workspace_symbol"), "Workspace symbols")
+        map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "See available code actions")
+        map("n", "<leader>rn", vim.lsp.buf.rename, "Smart rename")
+        map("n", "<leader>d", vim.diagnostic.open_float, "Show line diagnostics")
+        map("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, "Go to previous diagnostic")
+        map("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, "Go to next diagnostic")
+        map("n", "K", function() vim.lsp.buf.hover({}) end, "Show documentation for what is under cursor")
 
-        opts.desc = "Show LSP definition"
-        keymap.set("n", "gd", vim.lsp.buf.definition, opts)
-
-        opts.desc = "Show LSP implementations"
-        keymap.set("n", "gi", lsp_pick("implementation"), opts)
-
-        opts.desc = "Show LSP type definitions"
-        keymap.set("n", "gt", lsp_pick("type_definition"), opts)
-
-        opts.desc = "Document symbols"
-        keymap.set("n", "<leader>fs", lsp_pick("document_symbol"), opts)
-
-        opts.desc = "Workspace symbols"
-        keymap.set("n", "<leader>fS", lsp_pick("workspace_symbol"), opts)
-
-        opts.desc = "See available code actions"
-        keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, opts)
-
-        opts.desc = "Smart rename"
-        keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
-
-        opts.desc = "Show buffer diagnostics"
-        keymap.set("n", "<leader>D", function()
-            require("mini.extra").pickers.diagnostic({ scope = "current" })
-        end, opts)
-
-        opts.desc = "Show workspace diagnostics"
-        keymap.set("n", "<leader>fd", function()
-            require("mini.extra").pickers.diagnostic({ scope = "all" })
-        end, opts)
-
-        opts.desc = "Show line diagnostics"
-        keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
-
-        opts.desc = "Go to previous diagnostic"
-        keymap.set("n", "[d", function()
-            vim.diagnostic.jump({ count = -1, })
-        end, opts)
-
-        opts.desc = "Go to next diagnostic"
-        keymap.set("n", "]d", function()
-            vim.diagnostic.jump({ count = 1, })
-        end, opts)
-
-        opts.desc = "Show documentation for what is under cursor"
-        keymap.set("n", "K", function()
-            vim.lsp.buf.hover({})
-        end, opts)
+        -- Trouble
+        map("n", "gr", trouble("lsp_references"), "Show LSP references")
+        map("n", "gd", trouble("lsp_definitions", { auto_jump = true }), "Show LSP definition")
+        map("n", "gD", trouble("lsp_declarations", { auto_jump = true }), "Go to declaration")
+        map("n", "gi", trouble("lsp_implementations", { auto_jump = true }), "Show LSP implementations")
+        map("n", "gt", trouble("lsp_type_definitions", { auto_jump = true }), "Show LSP type definitions")
+        map("n", "<leader>fs", trouble("lsp_document_symbols"), "Document symbols")
+        map("n", "<leader>D", trouble("diagnostics", { filter = { buf = 0 } }), "Show buffer diagnostics")
+        map("n", "<leader>fd", trouble("diagnostics"), "Show workspace diagnostics")
     end,
 })
 

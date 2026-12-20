@@ -1,22 +1,23 @@
 [font]
-size = 12.5
+size = 13.5
 glyph_offset = { x = 0, y = 0 }
 offset = { x = 0, y = 0 }
+builtin_box_drawing = true
 
 [font.normal]
-family = "Firacode Nerd Font"
+family = "Firacode Nerd Font Mono"
 style = "Regular"
 
 [font.bold]
-family = "Firacode Nerd Font"
+family = "Firacode Nerd Font Mono"
 style = "Bold"
 
 [font.italic]
-family = "Firacode Nerd Font"
+family = "Firacode Nerd Font Mono"
 style = "Italic"
 
 [font.bold_italic]
-family = "Firacode Nerd Font"
+family = "Firacode Nerd Font Mono"
 style = "Bold Italic"
 
 [window]
@@ -29,7 +30,8 @@ startup_mode = "maximized"
 style = "block"
 
 [colors]
-primary = { background = "#120902", foreground = "#e0def4" }
+primary = { background = "#000000", foreground = "#e0def4" }
+# primary = { background = "#0f0a01", foreground = "#e0def4" }
 
 [colors.cursor]
 text = "#e0def4"

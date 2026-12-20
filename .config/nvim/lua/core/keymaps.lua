@@ -3,8 +3,8 @@ local set = vim.keymap.set
 
 set("c", "<C-Space>", "<CR>")
 set("c", "<C-@>", "<CR>")
-set("n", "<leader>/", "gcc")
-set("x", "<leader>/", "gc")
+set("n", "<leader>/", "gcc", { remap = true, desc = "Toggle comment line" })
+set("x", "<leader>/", "gc", { remap = true, desc = "Toggle comment selection" })
 set("i", "jk", "<ESC>")
 -------------------------------------------------------------------------
 set("n", "<leader>wk", "<C-w>k")
@@ -28,7 +28,7 @@ set("n", "<leader>x", "<cmd> bd <CR>")
 set("n", "<leader>a", "ggVG")
 -------------------------------------------------------------------------
 set("n", "<ESC>", "<cmd> nohlsearch <CR>")
-set("n", "rr", "<cmd> rest <CR>")
+set("n", "rr", "<cmd> restart <CR>")
 -------------------------------------------------------------------------
 set("n", "n", "nzzzv")
 set("n", "N", "Nzzzv")

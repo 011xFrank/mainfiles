@@ -93,7 +93,7 @@ set $ws9 "9"
 assign [class="Alacritty|kitty"] $ws1
 assign [class="Brave-browser"] $ws2
 assign [class="okular|Okular"] $ws3
-assign [class="(?i)strata|blueman-manager|nautilus|fdm|free download manager|telegramdesktop"] $ws4
+assign [class="(?i)strata|Nitrogen|nitrogen|blueman-manager|nautilus|fdm|free download manager|telegramdesktop"] $ws4
 assign [class="(?i)vlc"] $ws5
 
 

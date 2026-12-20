@@ -115,28 +115,3 @@ _G.get_lsp_status = function()
 end
 
 opt.statusline = "%F %m %r %= %{v:lua.get_lsp_status()}   %y   %l:%c   %p%%"
-
--- OPEN NETRW IN THE CURRENT FILE'S DIRECTORY WITH <LEADER>N
-keymap("n", "<leader>n", function()
-    if vim.bo.filetype == "netrw" then
-        cmd("Rexplore")
-    else
-        local dir = fn.expand("%:p:h")
-        if dir == "" or fn.isdirectory(dir) == 0 then
-            dir = fn.getcwd()
-        end
-        cmd.Explore(dir)
-    end
-end, { desc = "Toggle Netrw in current file's directory", silent = true })
-
-api.nvim_create_autocmd("FileType", {
-    pattern = "netrw",
-    desc = "Map mini.files style keybindings in Netrw",
-    callback = function()
-        local opts = { buffer = true, remap = true, silent = true }
-        keymap("n", "h", "-", opts)
-        keymap("n", "l", "<CR>", opts)
-        keymap("n", "=", "<C-l>", opts)
-        keymap("n", "q", "<cmd>Rexplore<CR>", { buffer = true, silent = true })
-    end,
-})
