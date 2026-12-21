@@ -21,7 +21,7 @@ family = "Firacode Nerd Font Mono"
 style = "Bold Italic"
 
 [window]
-padding = { x = 10, y = 10 }
+padding = { x = 0, y = 0 }
 opacity = 0.85
 decorations = "none"
 startup_mode = "maximized"
@@ -30,8 +30,7 @@ startup_mode = "maximized"
 style = "block"
 
 [colors]
-primary = { background = "#000000", foreground = "#e0def4" }
-# primary = { background = "#0f0a01", foreground = "#e0def4" }
+primary = { background = "#0e0b01", foreground = "#e0def4" }
 
 [colors.cursor]
 text = "#e0def4"

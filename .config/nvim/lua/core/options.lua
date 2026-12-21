@@ -5,12 +5,7 @@ local g = vim.g
 g.netrw_banner = 0
 opt.autoread = true
 opt.guicursor = "a:block,i:ver25"
-
-opt.foldcolumn = "1"
 opt.foldenable = false
-opt.foldlevel = 99
-opt.foldlevelstart = 99
-opt.foldmethod = "indent"
 
 opt.fileencoding = "utf-8"
 opt.list = true
@@ -48,8 +43,8 @@ opt.softtabstop = 4
 opt.autoindent = true
 
 -- numbers
-opt.number = false
-opt.relativenumber = false
+opt.number = true
+opt.relativenumber = true
 opt.numberwidth = 2
 opt.ruler = false
 
