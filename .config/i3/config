@@ -61,7 +61,7 @@ exec --no-startup-id bash -c "~/scripts/battery-monitor.sh > /tmp/battery-monito
 
 ## Session
 # Logout via i3 (keeps your tmux server alive), with confirmation
-bindsym $mod+Shift+s exec --no-startup-id zenity --question --text="Are you sure you want to POWER OFF?" && systemctl poweroff
+bindsym $mod+Shift+q exec --no-startup-id zenity --question --text="Are you sure you want to POWER OFF?" && systemctl poweroff
 bindsym $mod+Shift+r exec --no-startup-id zenity --question --text="Are you sure you want to REBOOT?" && systemctl reboot
 
 bindsym $mod+Shift+f fullscreen toggle
