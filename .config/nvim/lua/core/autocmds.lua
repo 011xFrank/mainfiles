@@ -115,3 +115,27 @@ _G.get_lsp_status = function()
 end
 
 opt.statusline = "%F %m %r %= %{v:lua.get_lsp_status()}   %y   %l:%c   %p%%"
+
+
+
+local groups = {
+    "DiagnosticUnderlineError",
+    "DiagnosticUnderlineWarn",
+    "DiagnosticUnderlineInfo",
+    "DiagnosticUnderlineHint",
+}
+
+local function set_solid_diagnostic_underlines()
+    for _, group in ipairs(groups) do
+        local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+        hl.undercurl = false
+        hl.underline = true
+        vim.api.nvim_set_hl(0, group, hl)
+    end
+end
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+    callback = set_solid_diagnostic_underlines,
+})
+
+set_solid_diagnostic_underlines()

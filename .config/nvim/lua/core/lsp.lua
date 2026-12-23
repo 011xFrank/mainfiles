@@ -1,7 +1,5 @@
 vim.lsp.inlay_hint.enable(false)
 
-local keymap = vim.keymap -- for conciseness
-
 -- Lazy wrapper so mini.extra is only required when a picker is actually used
 local function lsp_pick(scope)
     return function()
@@ -62,7 +60,7 @@ vim.diagnostic.config({
         end,
     },
     virtual_text = true,
-    underline = false,
+    underline = true,
     update_in_insert = false,
     severity_sort = true,
 })
