@@ -47,10 +47,10 @@ vim.o.winborder = "double"
 vim.diagnostic.config({
     signs = {
         text = {
-            [vim.diagnostic.severity.ERROR] = "× ",
-            [vim.diagnostic.severity.WARN]  = "· ",
-            [vim.diagnostic.severity.HINT]  = "H ",
-            [vim.diagnostic.severity.INFO]  = "I ",
+            [vim.diagnostic.severity.ERROR] = "×",
+            [vim.diagnostic.severity.WARN]  = "·",
+            [vim.diagnostic.severity.HINT]  = "H",
+            [vim.diagnostic.severity.INFO]  = "I",
         },
     },
     jump = {
