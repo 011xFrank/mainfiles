@@ -26,8 +26,9 @@ opacity = 0.95
 decorations = "none"
 startup_mode = "maximized"
 
-[cursor]
-style = "block"
+[cursor.style]
+shape = "Beam"
+blinking = "On"
 
 [colors]
 primary = { background = "#0e0b01", foreground = "#e0def4" }

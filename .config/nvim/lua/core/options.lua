@@ -4,7 +4,6 @@ local g = vim.g
 
 g.netrw_banner = 0
 opt.autoread = true
-opt.guicursor = "a:block,i:ver25"
 opt.foldenable = false
 
 opt.fileencoding = "utf-8"
